@@ -1,133 +1,81 @@
-**Содержание**
+# Game Design Document
 
-[Жанр	1](?tab=t.aahceodraqww#heading=h.4bclqdwne2v2)
+> **Жанр:** Стратегия с Rogue-like элементами
+> **Платформа:** ПК
+> **Движок:** Unreal Engine 5 (v5.7)
+> **Сеттинг:** Фэнтези
+> **Камера:** Вид сверху / изометрия
+> **Референсы:** Border Pioneer / Thronefall / 9 Kings
 
-[● Стратегия с Rogue-like элементами	1](?tab=t.aahceodraqww#heading=h.hypypaa5llj2)
+---
 
-[Платформа и движок	1](?tab=t.aahceodraqww#heading=h.ttqqswemllkk)
+## Целевая аудитория
 
-[● ПК	1](?tab=t.aahceodraqww#heading=h.uf0jleyziw0n)
+*(см. раздел)*
 
-[● Unreal Engine 5 Версии 5.7	1](?tab=t.aahceodraqww#heading=h.cdfo8j7mwet2)
+---
 
-[Референсы: Border Pioneer / Thronefall / 9 Kings	1](?tab=t.aahceodraqww#heading=h.k1vot332dmyu)
+## 1. Основная идея и Цели
 
-[Сеттинг: Фэнтези	1](?tab=t.aahceodraqww#heading=h.atq2poixqnn)
+- [[1.1. Игровой опыт](https://claude.ai/chat/5b09b8cc-8421-4f87-8407-847a541af426#11-%D0%B8%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9-%D0%BE%D0%BF%D1%8B%D1%82)](#11-игровой-опыт)
+- [[1.2. Суть игрового процесса](https://claude.ai/chat/5b09b8cc-8421-4f87-8407-847a541af426#12-%D1%81%D1%83%D1%82%D1%8C-%D0%B8%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B3%D0%BE-%D0%BF%D1%80%D0%BE%D1%86%D0%B5%D1%81%D1%81%D0%B0)](#12-суть-игрового-процесса)
+- [[1.3. Design Pillars](https://claude.ai/chat/5b09b8cc-8421-4f87-8407-847a541af426#13-design-pillars)](#13-design-pillars)
 
-[Камера: Вид сверху / изометрия	1](?tab=t.aahceodraqww#heading=h.pdjwenlpwbgu)
+## 2. Core Loop и Цикл `[CODE]` `[GD]`
 
-[Целевая аудитория:	1](?tab=t.aahceodraqww#heading=h.tk3hizue0bik)
+- [[2.1. Структура цикла](https://claude.ai/chat/5b09b8cc-8421-4f87-8407-847a541af426#21-%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B0-%D1%86%D0%B8%D0%BA%D0%BB%D0%B0)](#21-структура-цикла)
+- [[2.2. Детальное описание цикла игры](https://claude.ai/chat/5b09b8cc-8421-4f87-8407-847a541af426#22-%D0%B4%D0%B5%D1%82%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D0%B5-%D0%BE%D0%BF%D0%B8%D1%81%D0%B0%D0%BD%D0%B8%D0%B5-%D1%86%D0%B8%D0%BA%D0%BB%D0%B0-%D0%B8%D0%B3%D1%80%D1%8B)](#22-детальное-описание-цикла-игры)
+- [[2.3. Условия победы и поражения](https://claude.ai/chat/5b09b8cc-8421-4f87-8407-847a541af426#23-%D1%83%D1%81%D0%BB%D0%BE%D0%B2%D0%B8%D1%8F-%D0%BF%D0%BE%D0%B1%D0%B5%D0%B4%D1%8B-%D0%B8-%D0%BF%D0%BE%D1%80%D0%B0%D0%B6%D0%B5%D0%BD%D0%B8%D1%8F)](#23-условия-победы-и-поражения)
 
-[**1\. Основная идея и Цели	1**](?tab=t.aahceodraqww#heading=h.403jp4shn0uf)
+## 3. Экономика и Постройки `[CODE]` `[GD]`
 
-[1.1. Игровой опыт	1](?tab=t.aahceodraqww#heading=h.jxgqz13sauyp)
+- [[3.1. Стартовая экономика и постройки](https://claude.ai/chat/5b09b8cc-8421-4f87-8407-847a541af426#31-%D1%81%D1%82%D0%B0%D1%80%D1%82%D0%BE%D0%B2%D0%B0%D1%8F-%D1%8D%D0%BA%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D0%BA%D0%B0-%D0%B8-%D0%BF%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8)](#31-стартовая-экономика-и-постройки)
+- [[3.2. Общие правила строительства](https://claude.ai/chat/5b09b8cc-8421-4f87-8407-847a541af426#32-%D0%BE%D0%B1%D1%89%D0%B8%D0%B5-%D0%BF%D1%80%D0%B0%D0%B2%D0%B8%D0%BB%D0%B0-%D1%81%D1%82%D1%80%D0%BE%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D1%81%D1%82%D0%B2%D0%B0)](#32-общие-правила-строительства)
+- [[3.3. Таблица баланса и локации](https://claude.ai/chat/5b09b8cc-8421-4f87-8407-847a541af426#33-%D1%82%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D0%B0-%D0%B1%D0%B0%D0%BB%D0%B0%D0%BD%D1%81%D0%B0-%D0%B8-%D0%BB%D0%BE%D0%BA%D0%B0%D1%86%D0%B8%D0%B8)](#33-таблица-баланса-и-локации)
+- [[3.4. Экономические постройки](https://claude.ai/chat/5b09b8cc-8421-4f87-8407-847a541af426#34-%D1%8D%D0%BA%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5-%D0%BF%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8)](#34-экономические-постройки)
+- [[3.5. Оборонительные постройки](https://claude.ai/chat/5b09b8cc-8421-4f87-8407-847a541af426#35-%D0%BE%D0%B1%D0%BE%D1%80%D0%BE%D0%BD%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5-%D0%BF%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8)](#35-оборонительные-постройки)
+- [[3.6. Тип ресурсов и трат](https://claude.ai/chat/5b09b8cc-8421-4f87-8407-847a541af426#36-%D1%82%D0%B8%D0%BF-%D1%80%D0%B5%D1%81%D1%83%D1%80%D1%81%D0%BE%D0%B2-%D0%B8-%D1%82%D1%80%D0%B0%D1%82)](#36-тип-ресурсов-и-трат)
+- [[3.7. Восстановление построек](https://claude.ai/chat/5b09b8cc-8421-4f87-8407-847a541af426#37-%D0%B2%D0%BE%D1%81%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5-%D0%BF%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B5%D0%BA)](#37-восстановление-построек)
+- [[3.8. Механика переноса и уничтожения построек](https://claude.ai/chat/5b09b8cc-8421-4f87-8407-847a541af426#38-%D0%BC%D0%B5%D1%85%D0%B0%D0%BD%D0%B8%D0%BA%D0%B0-%D0%BF%D0%B5%D1%80%D0%B5%D0%BD%D0%BE%D1%81%D0%B0-%D0%B8-%D1%83%D0%BD%D0%B8%D1%87%D1%82%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D1%8F-%D0%BF%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B5%D0%BA)](#38-механика-переноса-и-уничтожения-построек)
+- [[3.9. Бонусы соседства](https://claude.ai/chat/5b09b8cc-8421-4f87-8407-847a541af426#39-%D0%B1%D0%BE%D0%BD%D1%83%D1%81%D1%8B-%D1%81%D0%BE%D1%81%D0%B5%D0%B4%D1%81%D1%82%D0%B2%D0%B0)](#39-бонусы-соседства)
 
-[1.2. Суть игрового процесса	2](?tab=t.aahceodraqww#heading=h.jn1q917er9mz)
+## 4. Враги и AI `[CODE]` `[GD]`
 
-[1.3. Design Pillars	2](?tab=t.aahceodraqww#heading=h.ha5d09pmj7b4)
+- [[4.1. Цели](https://claude.ai/chat/5b09b8cc-8421-4f87-8407-847a541af426#41-%D1%86%D0%B5%D0%BB%D0%B8)](#41-цели)
+- [[4.2. Порталы и зоны угрозы](https://claude.ai/chat/5b09b8cc-8421-4f87-8407-847a541af426#42-%D0%BF%D0%BE%D1%80%D1%82%D0%B0%D0%BB%D1%8B-%D0%B8-%D0%B7%D0%BE%D0%BD%D1%8B-%D1%83%D0%B3%D1%80%D0%BE%D0%B7%D1%8B)](#42-порталы-и-зоны-угрозы)
+- [[4.3. Принципы волн](https://claude.ai/chat/5b09b8cc-8421-4f87-8407-847a541af426#43-%D0%BF%D1%80%D0%B8%D0%BD%D1%86%D0%B8%D0%BF%D1%8B-%D0%B2%D0%BE%D0%BB%D0%BD)](#43-принципы-волн)
+- [[4.4. AI врагов и приоритеты](https://claude.ai/chat/5b09b8cc-8421-4f87-8407-847a541af426#44-ai-%D0%B2%D1%80%D0%B0%D0%B3%D0%BE%D0%B2-%D0%B8-%D0%BF%D1%80%D0%B8%D0%BE%D1%80%D0%B8%D1%82%D0%B5%D1%82%D1%8B)](#44-ai-врагов-и-приоритеты)
+- [[4.5. Роли и поведение врагов](https://claude.ai/chat/5b09b8cc-8421-4f87-8407-847a541af426#45-%D1%80%D0%BE%D0%BB%D0%B8-%D0%B8-%D0%BF%D0%BE%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5-%D0%B2%D1%80%D0%B0%D0%B3%D0%BE%D0%B2)](#45-роли-и-поведение-врагов)
 
-[**2\. Core Loop и Цикл \[CODE\] \[GD\]	2**](?tab=t.aahceodraqww#heading=h.7hpcpt7i3mo6)
+## 6. Roguelite Карты `[CODE]` `[GD]`
 
-[2.1. Структура цикла	3](?tab=t.aahceodraqww#heading=h.nwoum6aftzsf)
+- [[6.1. Типы карт и параметров](https://claude.ai/chat/5b09b8cc-8421-4f87-8407-847a541af426#61-%D1%82%D0%B8%D0%BF%D1%8B-%D0%BA%D0%B0%D1%80%D1%82-%D0%B8-%D0%BF%D0%B0%D1%80%D0%B0%D0%BC%D0%B5%D1%82%D1%80%D0%BE%D0%B2)](#61-типы-карт-и-параметров)
+- [[6.2. Roguelite карты](https://claude.ai/chat/5b09b8cc-8421-4f87-8407-847a541af426#62-roguelite-%D0%BA%D0%B0%D1%80%D1%82%D1%8B)](#62-roguelite-карты) *(на пересмотре)*
 
-[2.2. Детальное описание Цикла игры	3](?tab=t.aahceodraqww#heading=h.guqz9y10f7ca)
+## 7. Интерфейс (UI/UX) `[ART]` `[GD]`
 
-[2.3. Условия победы и поражения	4](?tab=t.aahceodraqww#heading=h.nda2xrs3tam6)
+- [[7.1. UI Логика и стройка](https://claude.ai/chat/5b09b8cc-8421-4f87-8407-847a541af426#71-ui-%D0%BB%D0%BE%D0%B3%D0%B8%D0%BA%D0%B0-%D0%B8-%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B0)](#71-ui-логика-и-стройка)
+- [[7.2. Основной экран HUD](https://claude.ai/chat/5b09b8cc-8421-4f87-8407-847a541af426#72-%D0%BE%D1%81%D0%BD%D0%BE%D0%B2%D0%BD%D0%BE%D0%B9-%D1%8D%D0%BA%D1%80%D0%B0%D0%BD-hud)](#72-основной-экран-hud)
+- [[7.3. Меню построек](https://claude.ai/chat/5b09b8cc-8421-4f87-8407-847a541af426#73-%D0%BC%D0%B5%D0%BD%D1%8E-%D0%BF%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B5%D0%BA)](#73-меню-построек)
+- [[7.4. Информация о постройках и врагах](https://claude.ai/chat/5b09b8cc-8421-4f87-8407-847a541af426#74-%D0%B8%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%86%D0%B8%D1%8F-%D0%BE-%D0%BF%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B0%D1%85-%D0%B8-%D0%B2%D1%80%D0%B0%D0%B3%D0%B0%D1%85)](#74-информация-о-постройках-и-врагах)
+- [[7.5. Отображение бонусов при строительстве](https://claude.ai/chat/5b09b8cc-8421-4f87-8407-847a541af426#75-%D0%BE%D1%82%D0%BE%D0%B1%D1%80%D0%B0%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5-%D0%B1%D0%BE%D0%BD%D1%83%D1%81%D0%BE%D0%B2-%D0%BF%D1%80%D0%B8-%D1%81%D1%82%D1%80%D0%BE%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D1%81%D1%82%D0%B2%D0%B5)](#75-отображение-бонусов-при-строительстве)
+- [[7.6. Отображение карт усилений](https://claude.ai/chat/5b09b8cc-8421-4f87-8407-847a541af426#76-%D0%BE%D1%82%D0%BE%D0%B1%D1%80%D0%B0%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5-%D0%BA%D0%B0%D1%80%D1%82-%D1%83%D1%81%D0%B8%D0%BB%D0%B5%D0%BD%D0%B8%D0%B9)](#76-отображение-карт-усилений)
+- [[7.7. Интерфейс карт усилений](https://claude.ai/chat/5b09b8cc-8421-4f87-8407-847a541af426#77-%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D1%84%D0%B5%D0%B9%D1%81-%D0%BA%D0%B0%D1%80%D1%82-%D1%83%D1%81%D0%B8%D0%BB%D0%B5%D0%BD%D0%B8%D0%B9)](#77-интерфейс-карт-усилений)
+- [[7.8. Визуализация зон угрозы](https://claude.ai/chat/5b09b8cc-8421-4f87-8407-847a541af426#78-%D0%B2%D0%B8%D0%B7%D1%83%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F-%D0%B7%D0%BE%D0%BD-%D1%83%D0%B3%D1%80%D0%BE%D0%B7%D1%8B)](#78-визуализация-зон-угрозы)
 
-[**3\. Экономика и Постройки \[CODE\] \[GD\]	5**](?tab=t.aahceodraqww#heading=h.1rep63onid9z)
+## 8. Дизайн и Арт `[ART]`
 
-[3.1. Стартовая экономика и постройки	5](?tab=t.aahceodraqww#heading=h.aumhjdzbzie9)
+- [[8.1. Персонажи](https://claude.ai/chat/5b09b8cc-8421-4f87-8407-847a541af426#81-%D0%BF%D0%B5%D1%80%D1%81%D0%BE%D0%BD%D0%B0%D0%B6%D0%B8)](#81-персонажи)
+- [[8.2. Враги](https://claude.ai/chat/5b09b8cc-8421-4f87-8407-847a541af426#82-%D0%B2%D1%80%D0%B0%D0%B3%D0%B8)](#82-враги) — 4 типа, логика анимаций
+- [[8.3. Окружение](https://claude.ai/chat/5b09b8cc-8421-4f87-8407-847a541af426#83-%D0%BE%D0%BA%D1%80%D1%83%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5)](#83-окружение) — игровое поле
+- [[8.4. Постройки](https://claude.ai/chat/5b09b8cc-8421-4f87-8407-847a541af426#84-%D0%BF%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8)](#84-постройки) — примерный блокинг локации
 
-[3.2. Общие правила строительства	5](?tab=t.aahceodraqww#heading=h.a431rbgygwnx)
+## 9. MVP
 
-[Ограничения на строительство:	5](?tab=t.aahceodraqww#heading=h.oei7xvdicgg5)
+### Обязательно
 
-[3.3. Таблица баланса и локации	6](?tab=t.aahceodraqww#heading=h.c9z1ocdn7wc2)
+*(список фич для MVP)*
 
-[3.4. Экономические построек	6](?tab=t.aahceodraqww#heading=h.u1rhy5fgt0e9)
+### Расширение
 
-[3.5. Оборонительные постройки	6](?tab=t.aahceodraqww#heading=h.1ij17zyt2qgn)
-
-[Параметры Обороны	7](?tab=t.aahceodraqww#heading=h.zc5fr1eytari)
-
-[3.6. Тип ресурс и трат	8](?tab=t.aahceodraqww#heading=h.lpios4jnyrp7)
-
-[3.7. Восстановление построек	8](?tab=t.aahceodraqww#heading=h.e0td775ukdi1)
-
-[3.8. Механика Переноса и Уничтожения построек	9](?tab=t.aahceodraqww#heading=h.5i6o775er2w0)
-
-[3.9. Бонусы соседства	9](?tab=t.aahceodraqww#heading=h.xs0c4nalbaa8)
-
-[**4\. Враги и AI \[CODE\] \[GD\]	13**](?tab=t.aahceodraqww#heading=h.h6rhll4gikp8)
-
-[4.1. Цели	13](?tab=t.aahceodraqww#heading=h.5mm5wzskkf0m)
-
-[4.2. Порталы и зоны угрозы	14](?tab=t.aahceodraqww#heading=h.u91jq0f2h0nr)
-
-[Порталы врагов:	14](?tab=t.aahceodraqww#heading=h.c4twnc5vrmg7)
-
-[Пример отображения:	14](?tab=t.aahceodraqww#heading=h.hbxp0an559pa)
-
-[Зоны угрозы:	15](?tab=t.aahceodraqww#heading=h.hsdaspnto5qb)
-
-[4.3. Принципы волн	15](?tab=t.aahceodraqww#heading=h.qwnywxejluw2)
-
-[4.4. AI врагов и Приоритеты	15](?tab=t.aahceodraqww#heading=h.lsr4cdmzka2b)
-
-[4.5. Роли и поведение врагов	16](?tab=t.aahceodraqww#heading=h.c2io1ngw4flx)
-
-[Логика анимаций врагов:	17](?tab=t.aahceodraqww#heading=h.p5kflcgriu1s)
-
-[**6\. Roguelite Карты \[CODE\] \[GD\]	17**](?tab=t.aahceodraqww#heading=h.imn4frrmx842)
-
-[6.1. Типы Карт и Параметров	17](?tab=t.aahceodraqww#heading=h.e7bj1c3ud3ct)
-
-[6.2. Roguelite Карты \*/находится на пересмотре	17](?tab=t.aahceodraqww#heading=h.dm5chdljslop)
-
-[Система редкости и шансов выпадения:	18](?tab=t.aahceodraqww#heading=h.52vyl5e3q4h5)
-
-[Цель	18](?tab=t.aahceodraqww#heading=h.3xhya4rdfl7w)
-
-[**7\. Интерфейс (UI/UX)\[ART\]\[GD\]	18**](?tab=t.aahceodraqww#heading=h.939mcd4x7c54)
-
-[7.1. UI Логика и стройка	18](?tab=t.aahceodraqww#heading=h.ylagaeyhlnes)
-
-[Стройка:	18](?tab=t.aahceodraqww#heading=h.qkfuuf2pg3v3)
-
-[7.2. Основной экран HUD	18](?tab=t.aahceodraqww#heading=h.ltzxxtaurkl2)
-
-[7.3. Меню построек	20](?tab=t.aahceodraqww#heading=h.c8k87g15kj2k)
-
-[7.4. Информация о постройках и врагах	21](?tab=t.aahceodraqww#heading=h.7qbczry7rnjo)
-
-[7.5. Отображение бонусов при строительстве	23](?tab=t.aahceodraqww#heading=h.8vkpt6uvmytt)
-
-[7.6. Отображение Карт усилений	24](?tab=t.aahceodraqww#heading=h.eobv90400nmd)
-
-[7.7. Интерфейс карт усилений	24](?tab=t.aahceodraqww#heading=h.uh90nqr0ho0q)
-
-[7.8. Визуализация зон угрозы	24](?tab=t.aahceodraqww#heading=h.xo8yllbe8p0g)
-
-[**8\. Дизайн и Арт \[ART\]	24**](?tab=t.aahceodraqww#heading=h.m7p1582iahgr)
-
-[8.1. Персонажи	24](?tab=t.aahceodraqww#heading=h.c4t2rf7fjthn)
-
-[8.2. Враги	25](?tab=t.aahceodraqww#heading=h.flryr5q0llqa)
-
-[Враги (4 типа):	25](?tab=t.aahceodraqww#heading=h.4kmhgeavsgrs)
-
-[Логика анимаций врагов:	25](?tab=t.aahceodraqww#heading=h.m4dazzrpumnc)
-
-[8.3. Окружение	25](?tab=t.aahceodraqww#heading=h.4yh1x916swq5)
-
-[Игровое поле:	25](?tab=t.aahceodraqww#heading=h.wkc1stn98sww)
-
-[8.4. Постройки	25](?tab=t.aahceodraqww#heading=h.nm539cpza9fy)
-
-[Примерный блокинг локации:	25](?tab=t.aahceodraqww#heading=h.b50yvkgsya3)
-
-[**8\. MVP	26**](?tab=t.aahceodraqww#heading=h.m39gqb7u08pa)
-
-[Обязательно:	26](?tab=t.aahceodraqww#heading=h.i5hyfrg4whqa)
-
-[Расширение:	26](?tab=t.aahceodraqww#heading=h.wyeon3tjyysi)  
+*(фичи второй очереди)*
