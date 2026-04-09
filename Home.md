@@ -21,7 +21,7 @@
 - 1.2. Суть игрового процесса
 - 1.3. Design Pillars
 
-## 2. Core Loop и Цикл `[CODE]` `[GD]`
+## 2. [Core Loop и Цикл `[CODE]` `[GD]`](https://github.com/XIII-Pixels/Lords-of-the-Frontiers/wiki/Core%E2%80%90Loop)
 
 - 2.1. Структура цикла
 - 2.2. Детальное описание цикла игры
