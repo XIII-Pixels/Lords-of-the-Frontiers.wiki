@@ -15,7 +15,7 @@
 
 ---
 
-## 1. [Основная идея и Цели] (https://github.com/XIII-Pixels/Lords-of-the-Frontiers/wiki/Game‐overview)
+## 1. [Основная идея и Цели](https://github.com/XIII-Pixels/Lords-of-the-Frontiers/wiki/Game‐overview)
 
 - 1.1. Игровой опыт
 - 1.2. Суть игрового процесса
@@ -39,7 +39,7 @@
 - 3.8. Механика переноса и уничтожения построек
 - 3.9. Бонусы соседства
 
-## 4. [Враги и AI `[CODE]` `[GD]`] (https://github.com/XIII-Pixels/Lords-of-the-Frontiers/wiki/Enemies‐And‐Ai)
+## 4. [Враги и AI `[CODE]` `[GD]`](https://github.com/XIII-Pixels/Lords-of-the-Frontiers/wiki/Enemies‐And‐Ai)
 
 - 4.1. Цели
 - 4.2. Порталы и зоны угрозы
@@ -47,12 +47,12 @@
 - 4.4. AI врагов и приоритеты
 - 4.5. Роли и поведение врагов
 
-## 5. [Roguelite Карты `[CODE]` `[GD]`] (https://github.com/XIII-Pixels/Lords-of-the-Frontiers/wiki/Roguelite‐Cards)
+## 5. [Roguelite Карты `[CODE]` `[GD]`](https://github.com/XIII-Pixels/Lords-of-the-Frontiers/wiki/Roguelite‐Cards)
 
 - 5.1. Типы карт и параметров
 - 5.2. Roguelite карты *(на пересмотре)*
 
-## 6. [Интерфейс (UI/UX) `[ART]` `[GD]`] (https://github.com/XIII-Pixels/Lords-of-the-Frontiers/wiki/UI‐UX#7-интерфейс-uiux-art-gd)
+## 6. [Интерфейс (UI/UX) `[ART]` `[GD]`](https://github.com/XIII-Pixels/Lords-of-the-Frontiers/wiki/UI‐UX#7-интерфейс-uiux-art-gd)
 
 - 6.1. UI Логика и стройка
 - 6.2. Основной экран HUD
@@ -63,14 +63,14 @@
 - 6.7. Интерфейс карт усилений
 - 6.8. Визуализация зон угрозы
 
-## 7. [Дизайн и Арт `[ART]`] (https://github.com/XIII-Pixels/Lords-of-the-Frontiers/wiki/Art-&-Style)
+## 7. [Дизайн и Арт `[ART]`](https://github.com/XIII-Pixels/Lords-of-the-Frontiers/wiki/Art-&-Style)
 
 - 7.1. Персонажи
 - 7.2. Враги — 4 типа, логика анимаций
 - 7.3. Окружение — игровое поле
 - 7.4. Постройки — примерный блокинг локации
 
-## 8. [Обучение для Игрока] (https://github.com/XIII-Pixels/Lords-of-the-Frontiers/wiki/Tutorial)
+## 8. [Обучение для Игрока](https://github.com/XIII-Pixels/Lords-of-the-Frontiers/wiki/Tutorial)
 - Обучение во время игры
 
 ## 9. [MVP]
