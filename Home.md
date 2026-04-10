@@ -15,7 +15,7 @@
 
 ---
 
-## 1. Основная идея и Цели
+## 1. Основная идея и Цели (https://github.com/XIII-Pixels/Lords-of-the-Frontiers/wiki/Game‐overview)
 
 - 1.1. Игровой опыт
 - 1.2. Суть игрового процесса
