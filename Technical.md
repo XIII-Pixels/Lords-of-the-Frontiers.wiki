@@ -1,9 +1,9 @@
 Документация
 
-# GameSessionController
+# GameSessionController от 12.04.2026
 
-# GameLoopRewardHelper
+# GameLoopRewardHelper от 12.04.2026
 
-# GameLoopManager
+# GameLoopManager от 12.04.2026
 
-# GameLoopConfig
+# GameLoopConfig от 12.04.2026
