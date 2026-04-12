@@ -1,9 +1,9 @@
 Документация
 
-# Документация GameSessionController
+# GameSessionController
 
-# Документация GameLoopRewardHelper
+# GameLoopRewardHelper
 
-# Документация GameLoopManager
+# GameLoopManager
 
-# Документация GameLoopConfig
+# GameLoopConfig
