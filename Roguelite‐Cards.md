@@ -1,6 +1,6 @@
 # 5. Roguelite Карты `[CODE]` `[GD]`
  
-## 5.1. Типы Карт и Параметров
+## [5.1. Типы Карт и Параметров](https://github.com/XIII-Pixels/Lords-of-the-Frontiers/wiki/Roguelite-Set)
  
 ## 5.2. Roguelite Карты
  
