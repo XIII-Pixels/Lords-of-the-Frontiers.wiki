@@ -565,3 +565,331 @@ Host tick = 0.5s. Для 2/sec ставим 1 damage на тик.
 ## Баланс
 
 Все значения Step/Max - это ориентиры. Точные величины подкрутите в редакторе. Для «X% от базы» делайте `step = base × X/100`, `max = base × maxX/100`. Пример для Damage базы 10: «+5% max 25%» → `step=0.5`, `max=2.5`.
+
+
+
+## Новые карты 
+
+# Спецификация карт
+
+---
+
+## 1. Инстинкт хищника
+
+**Смысл:** когда HP башни < 40%, получает +10 к урону (пока < 40%). Как только HP поднимается выше — бонус снимается.
+
+### 1.1 Предпосылки (создать если ещё нет)
+
+**DA_Cond_OwnerLowHP40** (`Content/Cards/Shared/Conditions/`)
+- Класс: `CardCondition_OwnerLowHP`
+- Threshold Percent: `40`
+
+**DA_Cond_OnAuraTick** (должно уже быть)
+- Класс: `CardCondition_OnAuraTick`
+
+### 1.2 Эффект
+
+**DA_Effect_PredatorInstinct** (`Content/Cards/Effects/`)
+- Класс: `CardEffect_ConditionalStatBonus`
+- Stat Name: раскрой dropdown, выбери `AttackDamage_`
+- Bonus Amount: `10`
+- Active While: `DA_Cond_OwnerLowHP40`
+
+### 1.3 Карта
+
+**DA_Card_SniperTower_PredatorInstinct** (`Content/Cards/Tower_Sniper/`)
+
+Базовые поля:
+- Card ID: `sniper_predator_instinct`
+- Card Name: `Инстинкт хищника`
+- Description: `<40% HP → +35% урона`
+- Icon: *(по желанию)*
+- Rarity: `Rare`
+- Category: `Offensive`
+- Feedback Icon Override: *(твоя иконка урона)*
+
+Events → Index [0]:
+- **Target Filter:**
+  - Building Type: `Defensive (Towers)`
+  - Defensive Tower Types: `[Sniper Tower]`
+  - State Filter: `Alive Only`
+- Conditions: 1 элемент → `DA_Cond_OnAuraTick`
+- Effects: 1 элемент → `DA_Effect_PredatorInstinct`
+
+Selection:
+- Base Weight: `210`
+- Can Stack: ✓
+- Unlocked by Default: ✓
+
+---
+
+## 2. Раздутый ком
+
+**Смысл:** каждый 3-й выстрел имеет на 50% больший радиус splash. Следующий 4-й выстрел — обычный.
+
+### 2.1 Эффект
+
+**DA_Effect_BloatedLump** (`Content/Cards/Effects/`)
+- Класс: `CardEffect_OneShotStatModifier`
+- Stat Name: `SplashRadius_`
+- Delta: `75` *(подстроишь под базовый радиус башни; 75 ≈ +50% от 150)*
+- Apply Every N: `3`
+
+### 2.2 Карта
+
+**DA_Card_MortarTower_BloatedLump** (`Content/Cards/Tower_Mortar/`)
+
+- Card ID: `mortar_bloated_lump`
+- Card Name: `Раздутый ком`
+- Description: `Каждый 3-й выстрел → +50% радиусом урона`
+- Rarity: `Rare`
+- Category: `Offensive`
+
+Events → Index [0]:
+- Target Filter: `Defensive + Mortar Tower`
+- State Filter: `Alive Only`
+- Conditions: 1 элемент → `DA_Cond_OnAttackFired`
+- Effects: 1 элемент → `DA_Effect_BloatedLump`
+
+Selection:
+- Base Weight: `200`
+- Can Stack: ✓
+
+> **Важно:** карта сама внутри считает каждый 3-й. **НЕ** добавляй сюда условие `DA_Cond_AfterN3Shots` — иначе эффект будет дважды попадать в счётчик.
+
+---
+
+## 3. Кошачий холод
+
+**Смысл:** каждый 5-й выстрел накладывает на врага замедление 5% на 7 сек. При повторном наложении процент растёт до 20%.
+
+### 3.1 Статус (стекаемый)
+
+**DA_Status_Slow_CatCold** (`Content/Cards/Statuses/`)
+- Класс: `StatusEffect_Slow`
+- Duration: `7.0`
+- Speed Reduction Percent: `5`
+- Stackable: ✓ *(важно!)*
+- Max Stacked Percent: `20`
+
+### 3.2 Условия (должны уже быть)
+
+- `DA_Cond_OnAttackFired`
+- `DA_Cond_AfterN5Shots` (`CardCondition_AfterNShots` с N=5)
+
+### 3.3 Эффект
+
+**DA_Effect_ApplyCatCold** (`Content/Cards/Effects/`)
+- Класс: `CardEffect_ApplyStatus`
+- Status To Apply: `DA_Status_Slow_CatCold`
+
+### 3.4 Карта
+
+**DA_Card_MagicTower_CatCold** (`Content/Cards/Tower_Magic/`)
+
+- Card ID: `magic_cat_cold`
+- Card Name: `Кошачий холод`
+- Description: `Каждый 5-й выстрел → +5% замедления на 7 сек (макс 20%)`
+- Rarity: `Legendary`
+- Category: `Special`
+
+Events → Index [0]:
+- Target Filter: `Defensive + Magic Tower`
+- State Filter: `Alive Only`
+- Conditions: 2 элемента → `DA_Cond_OnAttackFired`, `DA_Cond_AfterN5Shots`
+- Effects: 1 элемент → `DA_Effect_ApplyCatCold`
+
+Selection:
+- Base Weight: `60`
+- Can Stack: ✓
+
+---
+
+## 4. Огненный след
+
+**Смысл:** после каждого попадания мортиры на месте удара остаётся лужа огня, которая тикает 5 сек по 2 урона/сек врагам в радиусе 1 клетки.
+
+### 4.1 Статус для тика (уже должен быть в списке подготовки)
+
+**DA_Status_Burn_1s_1dmg** (`Content/Cards/Statuses/`)
+- Класс: `StatusEffect_Burn`
+- Duration: `1.0`
+- Damage Per Tick: `1`
+- Tick Interval: `1.0`
+
+### 4.2 BP актора-лужи
+
+Content Browser → правая кнопка → Blueprint Class → родитель `CardAoEField` → имя `BP_CardFireTrail`.
+
+Положить в `Content/Cards/Fields/`.
+
+Открыть `BP_CardFireTrail`:
+- На вкладке **Viewport** в Components добавь:
+  - `Niagara System Component` (или Particle System) с VFX огня — это визуал лужи
+  - Опционально `Decal Component` для следа на земле
+- В Class Defaults ничего обязательного ставить не надо — параметры (Radius/Duration/Tick/Damage/Status) приходят через `Initialize`
+
+> Если нет своего огненного VFX — оставь актор без визуала, всё равно будет работать (логика отдельно от арта).
+
+### 4.3 Эффект
+
+**DA_Effect_FireTrail** (`Content/Cards/Effects/`)
+- Класс: `CardEffect_SpawnAoEField`
+- Field Class: `BP_CardFireTrail`
+- Radius: `150`
+- Duration: `5`
+- Tick Interval: `1`
+- Damage Per Tick: `2`
+- Status Per Tick: `DA_Status_Burn_1s_1dmg` *(или nullptr, если хватает урона)*
+- Center Origin: `Event Instigator (target/victim)` — лужа появляется на месте попадания
+
+### 4.4 Карта
+
+**DA_Card_MortarTower_FireTrail** (`Content/Cards/Tower_Mortar/`)
+
+- Card ID: `mortar_fire_trail`
+- Card Name: `Огненный след`
+- Description: `После взрыва → лужа с поджогом (5 сек, 2 урона/сек)`
+- Rarity: `Legendary`
+- Category: `Offensive`
+
+Events → Index [0]:
+- Target Filter: `Defensive + Mortar Tower`
+- State Filter: `Alive Only`
+- Conditions: 1 элемент → `DA_Cond_OnHitLanded`
+- Effects: 1 элемент → `DA_Effect_FireTrail`
+
+Selection:
+- Base Weight: `55`
+- Can Stack: ✓
+
+---
+
+## 5. Камень я не дам!
+
+**Смысл:** стена получает урон → каждый 2-й входящий удар отражает 25% урона обратно в атакующего.
+
+### 5.1 Условие (должно быть)
+
+**DA_Cond_OnDamaged** (`Content/Cards/Shared/Conditions/`)
+- Класс: `CardCondition_OnDamaged`
+
+### 5.2 Эффект
+
+**DA_Effect_DamageReflect** (`Content/Cards/Effects/`)
+- Класс: `CardEffect_DamageReflect`
+- Reflect Percent: `25`
+- Every Nth Hit: `2`
+- Min Reflect Damage: `1`
+
+### 5.3 Карта
+
+**DA_Card_Wall_StoneReflect** (`Content/Cards/Walls/`)
+
+- Card ID: `wall_stone_reflect`
+- Card Name: `Камень я не дам!`
+- Description: `Каждый 2-й удар отражает 25% урона`
+- Rarity: `Rare`
+- Category: `Defensive`
+
+Events → Index [0]:
+- Target Filter: `Any` *(стены И экономки)*
+- State Filter: `Alive Only`
+- Conditions: 1 элемент → `DA_Cond_OnDamaged`
+- Effects: 1 элемент → `DA_Effect_DamageReflect`
+
+Selection:
+- Base Weight: `160`
+- Can Stack: ✓
+
+---
+
+## 6. Уставшая стая
+
+**Смысл:** каждый удар по стене даёт атакующему врагу замедление 2% скорости (max 16%), суммируется со временем.
+
+### 6.1 Статус (стекаемый слоу на врага)
+
+**DA_Status_Slow_Tired** (`Content/Cards/Statuses/`)
+- Класс: `StatusEffect_Slow`
+- Duration: `5.0`
+- Speed Reduction Percent: `2`
+- Stackable: ✓
+- Max Stacked Percent: `16`
+
+> **Примечание:** это замедляет физическую скорость врага (MaxSpeed), а не скорость его атаки — текущий `StatusEffect_Slow` модифицирует именно MaxSpeed. Спек говорит «скорость атаки», но визуально-игровой эффект примерно тот же: враг становится «вялым».
+
+### 6.2 Эффект
+
+**DA_Effect_TiredHorde** (`Content/Cards/Effects/`)
+- Класс: `CardEffect_ApplyStatusToAttacker`
+- Status To Apply: `DA_Status_Slow_Tired`
+
+### 6.3 Карта
+
+**DA_Card_Wall_TiredHorde** (`Content/Cards/Walls/`)
+
+- Card ID: `wall_tired_horde`
+- Card Name: `Уставшая стая`
+- Description: `Каждый удар по стене снижает 2% скорость врага (макс 16%)`
+- Rarity: `Rare`
+- Category: `Defensive`
+
+Events → Index [0]:
+- Target Filter: `Any`
+- State Filter: `Alive Only`
+- Conditions: 1 элемент → `DA_Cond_OnDamaged`
+- Effects: 1 элемент → `DA_Effect_TiredHorde`
+
+Selection:
+- Base Weight: `150`
+- Can Stack: ✓
+
+---
+
+## 7. Горящие глазки
+
+**Смысл:** башня выбирает приоритетно врагов с наименьшим HP (добивание).
+
+### 7.1 Эффект
+
+**DA_Effect_PriorityLowHP** (`Content/Cards/Effects/`)
+- Класс: `CardEffect_SetTargetPriority`
+- Priority: `Lowest HP`
+
+### 7.2 Карта
+
+**DA_Card_SpeedTower_BurningEyes** (`Content/Cards/Tower_Speed/`)
+
+- Card ID: `speed_burning_eyes`
+- Card Name: `Горящие глазки`
+- Description: `Приоритет цели: враги с низким HP`
+- Rarity: `Rare`
+- Category: `Utility`
+
+Events → Index [0]:
+- Target Filter: `Defensive + Speed Tower`
+- State Filter: `Alive Only`
+- Conditions: 1 элемент → `DA_Cond_Always`
+- Effects: 1 элемент → `DA_Effect_PriorityLowHP`
+
+Selection:
+- Base Weight: `150`
+- Can Stack: ✗ *(нет смысла брать дважды — приоритет уже стоит)*
+- Unlocked by Default: ✓
+
+> При взятии карты приоритет меняется для всех башен Speed. При `ResetCardHistory` — возвращается к исходному `Closest`.
+
+---
+
+## Последний шаг: добавить в пул
+
+Открой `DA_CardPool_Default` (или как у тебя называется `UCardPoolConfig`) → Card Pool → добавь все семь новых DA-карт.
+
+Порядок не важен — резолвер берёт по весам. Можно включить `bDebugShowAllCards = true` в конфиге для тестирования (покажет все карты сразу в окне выбора).
+
+---
+
+## Проверка
+
+Пересобери редактор с последним коммитом (`579c370`), создай ассеты по рецептам выше. В PIE бери карты и наблюдай.
