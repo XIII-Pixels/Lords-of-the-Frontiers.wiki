@@ -465,19 +465,31 @@
 - Events[0]: Conditions `[OnAuraTick]`, Effects `[DA_Effect_AuraSpeedBurn_6]`
 - Events[1]: Conditions `[OnAuraTick]`, Effects `[DA_Effect_AuraSpeedSlow_6]`
 
-#### Вязкий сон (30)
+Эффект (новый)
+DA_Effect_StickySleep_Stacks:
 
-**Эффект:**
-`DA_Effect_PrimeDmg_Slowed`:
+Класс: CardEffect_StackingPrimeDamageBonus
+Step Per Stack Percent = 2
+Max Stacks = 6 (итого max +12%)
+bResetOnTargetChange = ✓
+Карта DA_Card_Magic_StickySleep
+3 события (стак / применение / сброс):
 
-- `CardEffect_PrimeNextShotDamageBonus`
-- DamageBonusPercent = 12
+Events[0] — стак при попадании по замедленному:
 
-**Карта:**
-`DA_Card_Magic_StickySleep`:
+TargetFilter: Defensive + Magic
+Conditions: [OnHitLanded, TargetHasSlow] (или TargetHasSlow с StatusKind=AnySlow)
+Effects: [DA_Effect_StickySleep_Stacks]
+Events[1] — применение бонуса перед каждым следующим выстрелом:
 
-- Rarity: Legendary, Weight: 30
-- Events[0]: Conditions `[OnBeforeAttackFire, TargetHasSlow]`, Effects `[DA_Effect_PrimeDmg_Slowed]`
+TargetFilter: Defensive + Magic
+Conditions: [OnBeforeAttackFire]
+Effects: [DA_Effect_StickySleep_Stacks]
+Events[2] — сброс на смене цели:
+
+TargetFilter: Defensive + Magic
+Conditions: [OnTargetChanged]
+Effects: [DA_Effect_StickySleep_Stacks]
 
 ### 7.4 Мортирная башня
 
