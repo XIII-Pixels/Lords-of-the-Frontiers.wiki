@@ -1,2 +1,7 @@
 # [Гейм-дизайн документ](https://github.com/XIII-Pixels/Lords-of-the-Frontiers/wiki#game-design-document) 
+ * ## 1. [Основная идея и Цели](https://github.com/XIII-Pixels/Lords-of-the-Frontiers/wiki/Game%E2%80%90overview)
+ * ## 2. [Core Loop и Цикл](https://github.com/XIII-Pixels/Lords-of-the-Frontiers/wiki/Core%E2%80%90Loop)
+ * ## 3. [Экономика и Постройки](https://github.com/XIII-Pixels/Lords-of-the-Frontiers/wiki/Economy%E2%80%90And%E2%80%90Buildings#3-%D1%8D%D0%BA%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D0%BA%D0%B0-%D0%B8-%D0%BF%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-code-gd)
+ * ## 4. [Враги и AI](https://github.com/XIII-Pixels/Lords-of-the-Frontiers/wiki/Enemies%E2%80%90And%E2%80%90Ai)
+ * ## 5. [Roguelite Карты](https://github.com/XIII-Pixels/Lords-of-the-Frontiers/wiki/Roguelite%E2%80%90Cards)
 # [Документация]()
