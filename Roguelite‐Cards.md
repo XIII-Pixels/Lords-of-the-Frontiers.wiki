@@ -20,7 +20,6 @@
 * Повышение процент редких и легендарных карт нужен для повышения выпадения под конец игры
 
 ## [5.2. Типы Карт и Параметров](https://github.com/XIII-Pixels/Lords-of-the-Frontiers/wiki/Roguelite-Set)
- # Roguelite карты
 
 # Скоростная Башня
 
