@@ -26,7 +26,7 @@
 
 - [Архитектура](https://github.com/XIII-Pixels/Lords-of-the-Frontiers/wiki/Doc-Cards-Architecture)
 - [Создание карты](https://github.com/XIII-Pixels/Lords-of-the-Frontiers/wiki/Doc-Cards-Authoring)
-- [Описание карт](https://github.com/XIII-Pixels/Lords-of-the-Frontiers/wiki/Doc-Cards-Widget)
+- [Описание карт](https://github.com/XIII-Pixels/Lords-of-the-Frontiers/wiki/%D0%9D%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B0-%D0%BE%D0%BF%D0%B8%D1%81%D0%B0%D0%BD%D0%B8%D1%8F-%D0%BA%D0%B0%D1%80%D1%82#rich-text-%D0%B2-%D0%BE%D0%BF%D0%B8%D1%81%D0%B0%D0%BD%D0%B8%D1%8F%D1%85-%D0%BA%D0%B0%D1%80%D1%82-ue-57)
 - [Выбор карт игроком](https://github.com/XIII-Pixels/Lords-of-the-Frontiers/wiki/Doc-Cards-Selection)
 - [Применение карт](https://github.com/XIII-Pixels/Lords-of-the-Frontiers/wiki/Doc-Cards-Application)
 - [Триггеры в бою](https://github.com/XIII-Pixels/Lords-of-the-Frontiers/wiki/Doc-Cards-Triggers)
