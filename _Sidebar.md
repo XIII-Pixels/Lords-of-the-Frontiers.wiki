@@ -37,3 +37,10 @@
 - [Widget Setup](https://github.com/XIII-Pixels/Lords-of-the-Frontiers/wiki/Doc-Cards-Widget)
 
 </details>
+
+<details open>
+<summary><b><a href="https://github.com/XIII-Pixels/Lords-of-the-Frontiers/wiki/Doc-Cards">Звуки</a></b></summary>
+
+- [Как настроить звуки](https://github.com/XIII-Pixels/Lords-of-the-Frontiers/wiki/How-adjust-the-sounds)
+
+</details>
