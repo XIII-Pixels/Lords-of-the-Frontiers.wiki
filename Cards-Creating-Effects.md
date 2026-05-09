@@ -1,4 +1,4 @@
-# Doc - Cards: Creating New Effects
+# Cards: Creating New Effects
 
 Пошаговый рецепт нового `UCardEffect`.
 
