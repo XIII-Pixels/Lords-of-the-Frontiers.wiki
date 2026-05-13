@@ -19,7 +19,7 @@
 
 | Что | Папка | Префикс |
 |---|---|---|
-| VFX-пресет | `Content/Cards/VFX/` | `DA_VFX_<Theme>_<Detail>` |
+| VFX-пресет | `Content/Cards/DataVFX/` | `DA_VFX_<Theme>_<Detail>` |
 | BP лужи/облака на земле | `Content/Cards/AoEFields/` | `BP_AoEField_<Theme>` |
 | Niagara System | `Content/VFX/Niagara/Cards/` (или своё дерево) | `NS_<Theme>_<Variant>` |
 | Иконка статуса/попапа | `Content/UI/Icons/Cards/` | `T_Icon_<Status>_<Variant>` |
