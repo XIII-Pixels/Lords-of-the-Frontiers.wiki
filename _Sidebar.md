@@ -35,6 +35,8 @@
 - [Примеры улучшений](https://github.com/XIII-Pixels/Lords-of-the-Frontiers/wiki/Doc-Cards-Upgrade-Examples)
 - [Веса и синергии](https://github.com/XIII-Pixels/Lords-of-the-Frontiers/wiki/Doc-Cards-Weights)
 - [Widget Setup](https://github.com/XIII-Pixels/Lords-of-the-Frontiers/wiki/Doc-Cards-Widget)
+- [Настройка VFX](https://github.com/XIII-Pixels/Lords-of-the-Frontiers/wiki/Doc-Settings-VFX)
+- [Реализация новых карт](https://github.com/XIII-Pixels/Lords-of-the-Frontiers/wiki/NewCards)
 
 </details>
 
